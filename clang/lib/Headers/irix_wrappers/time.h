@@ -11,8 +11,10 @@
  * 43 seconds on an Indigo2 R10000) and CLOCK_SGI_FAST. GLib's main loop and
  * many others need a monotonic clock. clock_gettime and clock_getres are
  * routed to compiler-rt's IRIX builtins (irix/clock.c), which serve
- * CLOCK_MONOTONIC from times(), the clock ticks since boot (10 ms steps),
- * and hand every other clock to IRIX's own functions.
+ * CLOCK_MONOTONIC from the machine's cycle counter where it is 64 bits wide
+ * (mapped from /dev/mmem: no system call), else from times(), the clock
+ * ticks since boot (10 ms steps), and hand every other clock to IRIX's own
+ * functions.
  *
  * CLOCK_PROCESS_CPUTIME_ID, also missing, likewise: the process's user and
  * system time from times(), in the same 10 ms steps. There is no
